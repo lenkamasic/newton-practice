@@ -1,42 +1,51 @@
+""" This code uses the Newton method to optimize any inputted function f(x). Functions in the code below include deriv, which finds the derivative of any function, my_function, which is the specified function x^2, and optimize, which is the core optimizing function."""
+
 
 #Derivative function
+""" function returning the derivative of an input function """
 def deriv(function, x, e):
-    
-    derivative = (function(x + e) - function(x))/e
-    
+    derivative = (function(x + e) - function(x)) / e
     return derivative
 
 
-
+""" Function specifying test function x^2 """
 #Test function
 def my_function(x):
-    f = x^2
-    return f
-
-#Finding derivative
-deriv(my_function)
+    return x**2
 
 
 #Optimization Function
-def optimize(x_0, fx, e):
-    
-    fx_p = deriv(fx, x_0, e)
-    fx_p_p = deriv(fx_p, x_0, e)
+""" Function using Newton's method to optimize """
+def optimize(x_0, fx):
 
-    x_t = x_0 - fx_p/fx_p_p
+    if not isinstance(x_0, (int, float)):
+        raise TypeError("`x0` must be numeric")
 
+    e = 1e-8
+    tol = 1e-16
+    x = x_0
     #While the differnce is small
-    while x_t - x_t_1 < 0.1:
+    while True:
+
+     
+        fx_p = deriv(fx, x, e)
         
-        #Calculating first and second deriv
-        fx_p = deriv(fx)
-        fx_p_p = deriv(fx_p)
+        def first_derivative(x):
+            return deriv(fx, x, e)
+        
+        # Second derivative
+        fx_p_p = deriv(first_derivative, x, e)
 
-        #Updated value
-        x_t_1 = x_t - fx_p/fx_p_p
+        # Newton update
+        x_new = x - fx_p / fx_p_p
 
-    return x_t_1
+        # Check if we've converged
+        if abs(x_new - x) < tol:
+            break
 
+        # Update x
+        x = x_new
 
-optimize(5, my_function, 0.0001)
+    return {'x': x_new}
+
 
