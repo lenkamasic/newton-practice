@@ -49,3 +49,7 @@ def optimize(x_0, fx):
     return {'x': x_new}
 
 
+#Multivariate Newton's method
+
+
+
