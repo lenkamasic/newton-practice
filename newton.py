@@ -47,9 +47,31 @@ def optimize(x_0, fx):
         x = x_new
 
     return {'x': x_new}
-
-
+    
 #Multivariate Newton's method
+
+import numpy as np
+from scipy.differentiate import derivative, jacobian, hessian
+
+""" Multivariate Newton's method for optimization """
+def multi_newt(fx, x0):
+    xt = np.array(x0, dtype=float)
+
+    while True:
+        f = fx(xt)
+        J = jacobian(fx, xt).df
+
+        delta = np.linalg.solve(J, f_val)
+
+        xt_1 = xt - delta
+
+        if np.linalg.norm(xt_1 - xt) < 1e-8:
+            return xt_1
+
+        xt = xt_1
+
+multi_new(my_function, 1)
+
 
 
 
